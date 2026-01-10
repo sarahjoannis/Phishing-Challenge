@@ -4,7 +4,7 @@
 **Source:** LetsDefend  
 **Scenario:** Following a potential data leak, a suspicious PayPal email written in German was received. As a SOC Analyst, I performed a forensic deep-dive to determine if this was a legitimate communication or a targeted phishing attempt.
 
-![01 Email View](screenshots/01-email-view.png)
+![01 Email View](01-email-view.png)
 
 ---
 
@@ -18,7 +18,7 @@ I used Mozilla Thunderbird's "Message Source" view to identify the true SMTP ori
 * **Return-Path:** `bounce@rjttznyzjjzydnillquh.designclub.uk.com`
 * **Analyst Finding:** The Return-Path is a high-fidelity Indicator of Compromise (IOC) as it has no affiliation with PayPal.
 
-![02 Email Headers](screenshots/02-email-headers.png)
+![02 Email Headers](02-email-headers.png)
 
 ### 2. URL Discovery & Domain Identification
 By inspecting the raw HTML source of the email, I identified the destination of the "Activate Delivery" button.
@@ -27,14 +27,14 @@ By inspecting the raw HTML source of the email, I identified the destination of 
 * **Domain:** `storage.googleapis.com`
 * **Technique:** The attacker is "Living off the Land" by hosting the phishing page on Google Cloud Storage to bypass reputation-based filters.
 
-![Malicious URL Extraction](screenshots/03-malicious-url.png)
+![03 Malicious URL](03-malicious-url.png)
 
 ### 3. Threat Intelligence Verification
 I cross-referenced the extracted URL and the domain's SHA-256 hash with **VirusTotal** to confirm malicious intent.
 
 * **Result:** Multiple security vendors flagged the infrastructure as a credential-harvesting site.
 
-![VirusTotal Analysis](screenshots/04-virustotal-results.png)
+![04 VirusTotal Results](04-virustotal-results.png)
 
 ---
 
